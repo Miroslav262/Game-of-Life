@@ -73,9 +73,15 @@ int main()
 
         glClearColor(1.0f, 1.0f, 1.0f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT);
-
-        drawDefaultIntrface(VAO, VBO, "a_AlternaSw.TTF", shader);
-        /*
+        try {
+            drawDefaultIntrface(VAO, VBO, "a_AlternaSw.TTF", shader);
+        }
+        catch (...)
+        {
+            break;
+        }
+        
+            /*
             el->RenderText("Hello, world!", 1.0f, i, 2.0f, glm::vec3(0.1f, 0.2f, 0.3f));
             el->RenderText("Good morning dsfgdfgs!", i, i, 2.0f, glm::vec3(0.9f, 0.5f, 0.2f));
             */

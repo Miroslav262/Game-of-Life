@@ -33,7 +33,7 @@ private:
 		int sep;
 
 public:
-	Table(GLuint VAO, GLuint VBO, int sep, vec3 position, glm::vec2 size)
+	Table(GLuint VAO, GLuint VBO, int sep, glm::vec3 position, glm::vec2 size)
 	{
 		this->sep = sep;
 		this->VAO = VAO;
@@ -56,14 +56,14 @@ public:
 
 
 		for (int i = 0; i < sep; i++) {
-			linesX[i] = new Line(VAO, VBO, shaderByColor(0, 0, 0), vec3(nodes[i][0].x, nodes[i][0].y, 0.5f));
+			linesX[i] = new Line(VAO, VBO, shaderByColor(0, 0, 0), glm::vec3(nodes[i][0].x, nodes[i][0].y, 0.5f));
 		}
-		linesX[sep] = new Line(VAO, VBO, shaderByColor(0, 0, 0), vec3(position.x+size.x, position.y, 0.5f));
+		linesX[sep] = new Line(VAO, VBO, shaderByColor(0, 0, 0), glm::vec3(position.x+size.x, position.y, 0.5f));
 		
 		for (int i = 0; i < sep; i++) {
-			linesY[i] = new Line(VAO, VBO, shaderByColor(0, 0, 0), vec3(nodes[0][i].x, nodes[0][i].y, 0.5f), false);
+			linesY[i] = new Line(VAO, VBO, shaderByColor(0, 0, 0), glm::vec3(nodes[0][i].x, nodes[0][i].y, 0.5f), false);
 		}
-		linesY[sep] = new Line(VAO, VBO, shaderByColor(0, 0, 0), vec3(position.x, position.y + size.y, 0.5f), false);
+		linesY[sep] = new Line(VAO, VBO, shaderByColor(0, 0, 0), glm::vec3(position.x, position.y + size.y, 0.5f), false);
 
 	}
 	void drawElement() override 

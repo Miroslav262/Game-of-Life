@@ -1,11 +1,26 @@
 #pragma once
-//#include <GL/glew.h>
+#include <glad/glad.h>
+
+
 #include <GLFW/glfw3.h>
-#include <vector>
-#define _USE_MATH_DEFINES // for C++
-#include <math.h>
-#include "Vec3.h"
-#include "InterfaceElement.h"
+
+#include <iostream>
+#include <string>
+#include <map>
+#include <ctime>
+
+#include "Circle.h"
+#include "Funcs.h"
+#include "Interface.h"
+#include "shader.h"
+
+#include <glm/glm.hpp>
+#include <glm/gtc/matrix_transform.hpp>
+#include <glm/gtc/type_ptr.hpp>
+
+#include <ft2build.h>
+#include FT_FREETYPE_H
+#include "Rectange.h"
 
 class Circle : public InterfaceElement {
 private:
@@ -14,10 +29,10 @@ private:
     GLuint shaderProgram;
     float radius;
     int numSegments;
-    vec3 position;
+    glm::vec3 position;
 
 public:
-    Circle(GLuint VAO, GLuint VBO, GLuint shaderProgram, float radius, int numSegments, vec3 position) {
+    Circle(GLuint VAO, GLuint VBO, GLuint shaderProgram, float radius, int numSegments, glm::vec3 position) {
         this->VAO = VAO;
         this->VBO = VBO;
         this->shaderProgram = shaderProgram;

@@ -27,7 +27,7 @@ class Line : public Rectangle
 {
 
 public:
-	Line(GLuint VAO, GLuint VBO, GLuint shaderProgram,  vec3 positionPx, bool isHorisontal = true ):Rectangle(VAO, VBO, shaderProgram,LINE_WIDTH, LINE_HEIGHT, positionPx) {
+	Line(GLuint VAO, GLuint VBO, GLuint shaderProgram,  glm::vec3 positionPx, bool isHorisontal = true ):Rectangle(VAO, VBO, shaderProgram,LINE_WIDTH, LINE_HEIGHT, positionPx) {
         this->VAO = VAO;
         this->VBO = VBO;
         this->shaderProgram = shaderProgram;
@@ -44,7 +44,7 @@ public:
 
         float normX = positionPx.x / WIDTH * 2.0f - 1.0f;
         float normY = positionPx.y / HEIGHT* 2.0f - 1.0f;
-        this->positionNDC = vec3(normX, normY, positionPx.z);
+        this->positionNDC = glm::vec3(normX, normY, positionPx.z);
         std::cout << this->widthNDC << " " << this->heightNDC << " " << std::endl;
     }
     void drawElement() override 

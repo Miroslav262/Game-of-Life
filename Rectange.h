@@ -1,8 +1,26 @@
 #pragma once
+#include <glad/glad.h>
+
+
 #include <GLFW/glfw3.h>
-#include <vector>
-#include "Vec3.h"
-#include "InterfaceElement.h"
+
+#include <iostream>
+#include <string>
+#include <map>
+#include <ctime>
+
+#include "Circle.h"
+#include "Funcs.h"
+#include "Interface.h"
+#include "shader.h"
+
+#include <glm/glm.hpp>
+#include <glm/gtc/matrix_transform.hpp>
+#include <glm/gtc/type_ptr.hpp>
+
+#include <ft2build.h>
+#include FT_FREETYPE_H
+
 #include "DEFINES.h"
 #pragma once
 
@@ -13,10 +31,10 @@ protected:
     GLuint shaderProgram;
     float widthNDC;
     float heightNDC;
-    vec3 positionNDC;
+    glm::vec3 positionNDC;
 
 public:
-    Rectangle(GLuint VAO, GLuint VBO, GLuint shaderProgram, float widthPx, float heightPx, vec3 positionPx) {
+    Rectangle(GLuint VAO, GLuint VBO, GLuint shaderProgram, float widthPx, float heightPx, glm::vec3 positionPx) {
         this->VAO = VAO;
         this->VBO = VBO;
         this->shaderProgram = shaderProgram;
@@ -26,7 +44,7 @@ public:
 
         float normX = positionPx.x / WIDTH * 2.0f - 1.0f;
         float normY = positionPx.y / HEIGHT* 2.0f - 1.0f;
-        positionNDC = vec3(normX, normY, positionPx.z);
+        positionNDC = glm::vec3(normX, normY, positionPx.z);
     }
 
     void drawElement() override {

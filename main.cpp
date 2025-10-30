@@ -30,6 +30,7 @@ void mouse_button_callback(GLFWwindow* window, int button, int action, int mods)
 
 int main()
 {
+    srand(time(NULL));
     glfwInit();
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
@@ -73,13 +74,13 @@ int main()
 
         glClearColor(1.0f, 1.0f, 1.0f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT);
-        try {
-            drawDefaultIntrface(VAO, VBO, "a_AlternaSw.TTF", shader);
-        }
-        catch (...)
-        {
-            break;
-        }
+
+        Table* table = new Table(VAO, VBO, 30, glm::vec3(985.0f, 25.0f, 0.2f), glm::vec2(1550.0f, 1550.0f));
+        table->randTable();
+
+
+        drawDefaultInterface(VAO, VBO, "a_AlternaSw.TTF", shader, table);
+
         
             /*
             el->RenderText("Hello, world!", 1.0f, i, 2.0f, glm::vec3(0.1f, 0.2f, 0.3f));

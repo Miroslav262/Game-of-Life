@@ -1,9 +1,9 @@
 #pragma once
-//#include <GL/glew.h>
+
 #include <GLFW/glfw3.h>
 #include <iostream>
 #include <string>
-#include "Vec3.h"
+//#include "Table.h"
 
 void toNDC(GLFWwindow* window, GLuint &x, GLuint&y) {
 	int width, height;
@@ -20,7 +20,7 @@ void fromNDC(GLFWwindow* window, GLuint& x, GLuint& y)
 	x = (GLuint)((x + 1.0f) / 2.0f * width);
 	y = (GLuint)((y - 1.0f) / -2.0f *height);
 }
-//создание шейдера из цветовых компонент
+
 static GLuint shaderByColor(int r, int g, int b)
 {
     const char* vertexShaderSource = "#version 330 core\n"

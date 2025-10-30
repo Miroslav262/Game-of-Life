@@ -22,6 +22,7 @@
 #include <ft2build.h>
 #include FT_FREETYPE_H
 #define ADD 0.01f
+#define CRITCAL (0.1f)
 class Table : public InterfaceElement
 {
 private:
@@ -116,5 +117,19 @@ public:
 	void setColor(int i, int j, bool color = true) 
 	{
 		this->color[i][j] = color;
+	}
+	void randTable()
+	{
+
+		for (int i = 0; i < sep; i++)
+		{
+			for (int j = 0; j < sep; j++)
+			{
+				if ((float)(rand() % 100) / 100.0f < CRITCAL)
+				{
+					this->setColor(i, j);
+				}
+			}
+		}
 	}
 };

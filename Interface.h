@@ -13,7 +13,7 @@
 
 //int width = 2560, height = 1600;
 
-void drawDefaultIntrface(GLuint VAO, GLuint VBO, const std::string& fontPath, Shader& shader)
+void drawDefaultInterface(GLuint VAO, GLuint VBO, const std::string& fontPath, Shader& shader, Table *table)
 {
     InterfaceElement* interface[] = {
         new Rectangle(VAO, VBO, shaderByColor(112, 168,134), 2560.0f, 1600.0f, glm::vec3(0.0f, 0.0f, 0.0f)),
@@ -31,11 +31,7 @@ void drawDefaultIntrface(GLuint VAO, GLuint VBO, const std::string& fontPath, Sh
     {
         interface[i]->drawElement();
     }
-    Table* a = new Table(VAO, VBO, 30, glm::vec3(985.0f, 25.0f, 0.2f), glm::vec2(1550.0f, 1550.0f));
-    a->setColor(1,1);
-    a->setColor(2, 2);
-    a->setColor(3, 2);
-    a->drawElement();
+    table->drawElement();
     /*
     for (float i = 0.0f; i < 500.0f; i+=50.0f ) {
         InterfaceElement* a = new Line(VAO, VBO, shaderByColor(0, 0, 0), vec3(985.0f+i, 25.0f, 2.0f), WIDTH, HEIGHT);

@@ -13,7 +13,6 @@
 #include "Funcs.h"
 #include "Interface.h"
 #include "shader.h"
-#include "TextDrawer.h"
 
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
@@ -40,10 +39,11 @@ int main()
     GLFWmonitor* monitor = glfwGetPrimaryMonitor();
     const GLFWvidmode* mode = glfwGetVideoMode(monitor);
 
-    const GLuint WIDTH = mode->width, HEIGHT = mode->height;
-    const float norm = WIDTH / HEIGHT;
+    const GLuint width_scr = mode->width, height_scr = mode->height;
+    const float norm = width_scr / height_scr;
 
-    GLFWwindow* window = glfwCreateWindow(mode->width, mode->height, "", nullptr, nullptr);
+    GLFWwindow* window = glfwCreateWindow(mode->width, mode->height, "Полноэкранное окно", monitor, nullptr);
+
     glfwMakeContextCurrent(window);
 
     if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
@@ -63,7 +63,7 @@ int main()
     glGenBuffers(1, &VBO);
 
     Shader shader("text.vs", "text.fs");
-   // TextDrawer* el = new TextDrawer("a_AlternaSW.TTF", shader,WIDTH, HEIGHT);
+   // TextDrawer* el = new TextDrawer("a_AlternaSW.TTF", shader,width_scr, height_scr);
 
     float i = 0.0f;
     while (!glfwWindowShouldClose(window))
@@ -74,7 +74,7 @@ int main()
         glClearColor(1.0f, 1.0f, 1.0f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT);
 
-        drawDefaultIntrface(VAO, VBO, "a_AlternaSw.TTF", shader, width, height);
+        drawDefaultIntrface(VAO, VBO, "a_AlternaSw.TTF", shader);
         /*
             el->RenderText("Hello, world!", 1.0f, i, 2.0f, glm::vec3(0.1f, 0.2f, 0.3f));
             el->RenderText("Good morning dsfgdfgs!", i, i, 2.0f, glm::vec3(0.9f, 0.5f, 0.2f));

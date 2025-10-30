@@ -12,6 +12,7 @@
 #include <string>
 #include "shader.h"
 #include "InterfaceElement.h"
+#include "DEFINES.h"
 
 struct Character {
     unsigned int TextureID;
@@ -71,8 +72,8 @@ public:
         glBindTexture(GL_TEXTURE_2D, 0);
     }
 
-    Label(const std::string& fontPath, Shader& shader, unsigned int width, unsigned int height, const std::string& text, float x, float y, float scale, glm::vec3 color)
-        : shader(shader), screenWidth(width), screenHeight(height), text(text), x(x), y(y), scale(scale), color(color), fontPath(fontPath)
+    Label(const std::string& fontPath, Shader& shader, const std::string& text, float x, float y, float scale, glm::vec3 color)
+        : shader(shader), screenWidth(WIDTH), screenHeight(HEIGHT), text(text), x(x), y(y), scale(scale), color(color), fontPath(fontPath)
     {
 
         FT_Library ft;

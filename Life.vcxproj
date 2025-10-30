@@ -134,13 +134,15 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Circle.h" />
+    <ClInclude Include="DEFINES.h" />
     <ClInclude Include="Funcs.h" />
     <ClInclude Include="Interface.h" />
     <ClInclude Include="InterfaceElement.h" />
     <ClInclude Include="Label.h" />
+    <ClInclude Include="Line.h" />
     <ClInclude Include="Rectange.h" />
     <ClInclude Include="Shader.h" />
-    <ClInclude Include="TextDrawer.h" />
+    <ClInclude Include="Table.h" />
     <ClInclude Include="Vec3.h" />
   </ItemGroup>
   <ItemGroup>

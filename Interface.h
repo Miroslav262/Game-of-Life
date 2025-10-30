@@ -18,7 +18,7 @@ void drawDefaultIntrface(GLuint VAO, GLuint VBO, const std::string& fontPath, Sh
     InterfaceElement* interface[] = {
         new Rectangle(VAO, VBO, shaderByColor(112, 168,134), 2560.0f, 1600.0f, glm::vec3(0.0f, 0.0f, 0.0f)),
         new Rectangle(VAO, VBO, shaderByColor(255, 255, 255), 1550.0f, 1550.0f, glm::vec3(985.0f, 25.0f , 0.1f)),
-        new Label(fontPath, shader, "Hello, world!", 800, 1300, 1.0f,glm::vec3(0.1f, 0.7, 0.9f)),
+        new Label(fontPath, shader, "Hello, world!", 400, 1300, 1.0f,glm::vec3(25, 45, 155)),
        /*
         new Line(VAO, VBO, shaderByColor(0,0,0),vec3(985.0f, 25.0f, 1.0f)),
         new Line(VAO, VBO, shaderByColor(0,0,0),vec3(985.0f, 25.0f, 1.0f), false)
@@ -31,7 +31,10 @@ void drawDefaultIntrface(GLuint VAO, GLuint VBO, const std::string& fontPath, Sh
     {
         interface[i]->drawElement();
     }
-    InterfaceElement* a = new Table(VAO, VBO, 10, glm::vec3(985.0f, 25.0f, 0.1f), glm::vec2(1550.0f, 1550.0f));
+    Table* a = new Table(VAO, VBO, 30, glm::vec3(985.0f, 25.0f, 0.2f), glm::vec2(1550.0f, 1550.0f));
+    a->setColor(1,1);
+    a->setColor(2, 2);
+    a->setColor(3, 2);
     a->drawElement();
     /*
     for (float i = 0.0f; i < 500.0f; i+=50.0f ) {

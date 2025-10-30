@@ -73,9 +73,9 @@ public:
     }
 
     Label(const std::string& fontPath, Shader& shader, const std::string& text, float x, float y, float scale, glm::vec3 color)
-        : shader(shader), screenWidth(WIDTH), screenHeight(HEIGHT), text(text), x(x), y(y), scale(scale), color(color), fontPath(fontPath)
+        : shader(shader), screenWidth(WIDTH), screenHeight(HEIGHT), text(text), x(x), y(y), scale(scale), fontPath(fontPath)
     {
-
+        this->color = glm::vec3((float)(color.x/255.0f), (float)(color.y / 255.0f), (float)(color.z / 255.0f));
         FT_Library ft;
         if (FT_Init_FreeType(&ft)) {
             std::cerr << "ERROR::FREETYPE: Could not init FreeType Library\n";

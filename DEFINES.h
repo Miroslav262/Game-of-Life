@@ -8,4 +8,4 @@
 #define SIZE 45
 #define ADD 0.01f
 #define CRITCAL (0.1f)
-
+#define DELAY 250

@@ -53,6 +53,9 @@
     <ClInclude Include="DEFINES.h">
       <Filter>Файлы ресурсов</Filter>
     </ClInclude>
+    <ClInclude Include="Button.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Font Include="a_AlternaSw.TTF" />

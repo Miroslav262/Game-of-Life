@@ -11,3 +11,4 @@
 #define DELAY 250
 #define VERTEX_SHADER "text.vs"
 #define FRAGMENT_SHADER "text.fs"
+#define FONTPATH "a_AlternaSw.TTF"

@@ -32,7 +32,7 @@ private:
     glm::vec3 color;
 
 public:
-    void drawElement()
+    void drawElement() override
     {
         shader->Use();
         glUniform3f(glGetUniformLocation(shader->ID, "textColor"), color.x, color.y, color.z);

@@ -26,7 +26,6 @@
 #include FT_FREETYPE_H
 
 
-
 double xpos, ypos;
 
 void key_callback(GLFWwindow* window, int key, int scancode, int action, int mode);
@@ -67,7 +66,8 @@ int main()
     glGenVertexArrays(1, &VAO);
     glGenBuffers(1, &VBO);
 
-    Shader shader("text.vs", "text.fs");
+    shader = new Shader(VERTEX_SHADER, FRAGMENT_SHADER);
+   // Shade::shader("text.vs", "text.fs");
 
     Table* table = new Table(VAO, VBO, SIZE, glm::vec3(985.0f, 25.0f, 0.2f), glm::vec2(1550.0f, 1550.0f));
     table->randTable();
@@ -82,7 +82,7 @@ int main()
         glClear(GL_COLOR_BUFFER_BIT);
 
 
-        drawDefaultInterface(VAO, VBO, "a_AlternaSw.TTF", shader, table);
+        drawDefaultInterface(VAO, VBO, "a_AlternaSw.TTF", table);
 
         if (std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - start) > std::chrono::milliseconds(DELAY))
         {

@@ -9,3 +9,5 @@
 #define ADD 0.01f
 #define CRITCAL (0.1f)
 #define DELAY 250
+#define VERTEX_SHADER "text.vs"
+#define FRAGMENT_SHADER "text.fs"

@@ -25,7 +25,6 @@ class Label :public InterfaceElement{
 private:
     std::map<char, Character> Characters;
     unsigned int VAO, VBO;
-    Shader shader;
     unsigned int screenWidth, screenHeight;
     std::string fontPath;
     std::string text;
@@ -36,8 +35,8 @@ private:
 public:
     void drawElement()
     {
-        shader.Use();
-        glUniform3f(glGetUniformLocation(shader.ID, "textColor"), color.x, color.y, color.z);
+        shader->Use();
+        glUniform3f(glGetUniformLocation(shader->ID, "textColor"), color.x, color.y, color.z);
         glActiveTexture(GL_TEXTURE0);
         glBindVertexArray(VAO);
 
@@ -72,8 +71,8 @@ public:
         glBindTexture(GL_TEXTURE_2D, 0);
     }
 
-    Label(const std::string& fontPath, Shader& shader, const std::string& text, float x, float y, float scale, glm::vec3 color)
-        : shader(shader), screenWidth(WIDTH), screenHeight(HEIGHT), text(text), x(x), y(y), scale(scale), fontPath(fontPath)
+    Label(const std::string& fontPath,const std::string& text, float x, float y, float scale, glm::vec3 color)
+        :screenWidth(WIDTH), screenHeight(HEIGHT), text(text), x(x), y(y), scale(scale), fontPath(fontPath)
     {
         this->color = glm::vec3((float)(color.x/255.0f), (float)(color.y / 255.0f), (float)(color.z / 255.0f));
         FT_Library ft;
@@ -92,7 +91,6 @@ public:
         FT_Set_Pixel_Sizes(face, 0, 48);
         glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
 
-        // === Загрузка символов ASCII ===
         for (unsigned char c = 0; c < 128; c++) {
             if (FT_Load_Char(face, c, FT_LOAD_RENDER)) {
                 std::cerr << "ERROR::FREETYPE: Failed to load Glyph " << c << "\n";
@@ -125,7 +123,6 @@ public:
         FT_Done_Face(face);
         FT_Done_FreeType(ft);
 
-        // === Инициализация VAO/VBO для текста ===
         glGenVertexArrays(1, &VAO);
         glGenBuffers(1, &VBO);
         glBindVertexArray(VAO);
@@ -136,15 +133,13 @@ public:
         glBindBuffer(GL_ARRAY_BUFFER, 0);
         glBindVertexArray(0);
 
-        // === Включаем смешивание ===
         glEnable(GL_BLEND);
         glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
-        // === Матрица проекции ===
         glm::mat4 projection = glm::ortho(0.0f, static_cast<float>(screenWidth),
             0.0f, static_cast<float>(screenHeight));
-        shader.Use();
-        glUniformMatrix4fv(glGetUniformLocation(shader.ID, "projection"), 1, GL_FALSE, glm::value_ptr(projection));
+        shader->Use();
+        glUniformMatrix4fv(glGetUniformLocation(shader->ID, "projection"), 1, GL_FALSE, glm::value_ptr(projection));
     }
 
 };

@@ -26,9 +26,6 @@
     <ClInclude Include="Circle.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
-    <ClInclude Include="Vec3.h">
-      <Filter>Файлы ресурсов</Filter>
-    </ClInclude>
     <ClInclude Include="Rectange.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>

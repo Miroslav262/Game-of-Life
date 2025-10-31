@@ -4,7 +4,7 @@
 #include "DEFINES.h"
 #define _USE_MATH_DEFINES
 #include <math.h>
-#include "Vec3.h"
+
 #include "InterfaceElement.h"
 #include "Rectange.h"
 #include "Label.h"

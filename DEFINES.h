@@ -5,5 +5,7 @@
 #define HEIGHT (1600.0f)
 #define NORM (2560.0f/1600.0f)
 #define INORM (1600.0f/2560.0f)
-
+#define SIZE 45
+#define ADD 0.01f
+#define CRITCAL (0.1f)
 

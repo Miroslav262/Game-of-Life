@@ -21,8 +21,8 @@
 
 #include <ft2build.h>
 #include FT_FREETYPE_H
-#define ADD 0.01f
-#define CRITCAL (0.1f)
+#include "DEFINES.h"
+
 class Table : public InterfaceElement
 {
 private:
@@ -131,5 +131,38 @@ public:
 				}
 			}
 		}
+	}
+	void newEpoch()
+	{
+		bool** new_state = new bool* [SIZE];
+		for (int i = 0; i < SIZE; i++)
+			new_state[i] = new bool[SIZE];
+
+		for (int i = 0; i < SIZE; i++)
+		{
+			for (int j = 0; j < SIZE; j++)
+			{
+				int neighbours =
+					(int)color[(i - 1 + SIZE) % SIZE][j] +
+					(int)color[(i - 1 + SIZE) % SIZE][(j - 1 + SIZE) % SIZE] +
+					(int)color[(i - 1 + SIZE) % SIZE][(j + 1) % SIZE] +
+					(int)color[(i + 1) % SIZE][j] +
+					(int)color[(i + 1) % SIZE][(j - 1 + SIZE) % SIZE] +
+					(int)color[(i + 1) % SIZE][(j + 1) % SIZE] +
+					(int)color[i][(j - 1 + SIZE) % SIZE] +
+					(int)color[i][(j + 1) % SIZE];
+
+				new_state[i][j] = (color[i][j] && (neighbours == 2 || neighbours == 3)) ||
+					(!color[i][j] && neighbours == 3);
+			}
+		}
+
+		for (int i = 0; i < SIZE; i++)
+			for (int j = 0; j < SIZE; j++)
+				color[i][j] = new_state[i][j];
+
+		for (int i = 0; i < SIZE; i++)
+			delete[] new_state[i];
+		delete[] new_state;
 	}
 };

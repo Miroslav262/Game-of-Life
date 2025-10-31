@@ -143,7 +143,6 @@
     <ClInclude Include="Rectange.h" />
     <ClInclude Include="Shader.h" />
     <ClInclude Include="Table.h" />
-    <ClInclude Include="Vec3.h" />
   </ItemGroup>
   <ItemGroup>
     <Font Include="a_AlternaSw.TTF" />

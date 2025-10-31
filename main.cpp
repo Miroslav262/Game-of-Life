@@ -8,6 +8,7 @@
 #include <string>
 #include <map>
 #include <ctime>
+//#include <windows.h>
 
 #include "Circle.h"
 #include "Funcs.h"
@@ -65,7 +66,8 @@ int main()
 
     Shader shader("text.vs", "text.fs");
    // TextDrawer* el = new TextDrawer("a_AlternaSW.TTF", shader,width_scr, height_scr);
-
+    Table* table = new Table(VAO, VBO, SIZE, glm::vec3(985.0f, 25.0f, 0.2f), glm::vec2(1550.0f, 1550.0f));
+    table->randTable();
     float i = 0.0f;
     while (!glfwWindowShouldClose(window))
     {
@@ -75,10 +77,9 @@ int main()
         glClearColor(1.0f, 1.0f, 1.0f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT);
 
-        Table* table = new Table(VAO, VBO, 30, glm::vec3(985.0f, 25.0f, 0.2f), glm::vec2(1550.0f, 1550.0f));
-        table->randTable();
+        
 
-
+        table->newEpoch();
         drawDefaultInterface(VAO, VBO, "a_AlternaSw.TTF", shader, table);
 
         
@@ -86,13 +87,14 @@ int main()
             el->RenderText("Hello, world!", 1.0f, i, 2.0f, glm::vec3(0.1f, 0.2f, 0.3f));
             el->RenderText("Good morning dsfgdfgs!", i, i, 2.0f, glm::vec3(0.9f, 0.5f, 0.2f));
             */
-
-       
+        system("timeout /t 1");
+        //Sleep(1000);
        
      //InterfaceElement* el = new Label("a_AlternaSw.TTF", shader, width, height, "Hello, world!", 10, 10, 2.0f, glm::vec3(0.1f, 0.7, 0.9f));
       // el->drawElement();
 
        glfwSwapBuffers(window);
+       
     }
 
     glDeleteVertexArrays(1, &VAO);

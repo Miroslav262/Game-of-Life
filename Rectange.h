@@ -32,9 +32,13 @@ protected:
     float widthNDC;
     float heightNDC;
     glm::vec3 positionNDC;
+    glm::vec3 positionPx;
+    glm::vec2 size;
 
 public:
     Rectangle(GLuint VAO, GLuint VBO, GLuint shaderProgram, float widthPx, float heightPx, glm::vec3 positionPx) {
+        this->size = glm::vec2(widthPx, heightPx);
+        this->positionPx = positionPx;
         this->VAO = VAO;
         this->VBO = VBO;
         this->shaderProgram = shaderProgram;
@@ -68,4 +72,6 @@ public:
         glDrawArrays(GL_TRIANGLE_FAN, 0, 4);
         glBindVertexArray(0);
     }
+    glm::vec3 getPosition() { return this->positionPx; }
+    glm::vec2 getSize() { return this->size; }
 };

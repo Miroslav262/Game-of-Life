@@ -33,7 +33,7 @@ void mouse_button_callback(GLFWwindow* window, int button, int action, int mods)
 
 int main()
 {
-    srand(time(NULL));
+    srand((unsigned int)time(NULL));
     glfwInit();
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
@@ -44,7 +44,7 @@ int main()
     const GLFWvidmode* mode = glfwGetVideoMode(monitor);
 
     const GLuint width_scr = mode->width, height_scr = mode->height;
-    const float norm = width_scr / height_scr;
+    const float norm = (const float)(width_scr / height_scr);
 
     GLFWwindow* window = glfwCreateWindow(mode->width, mode->height, "Полноэкранное окно", monitor, nullptr);
 

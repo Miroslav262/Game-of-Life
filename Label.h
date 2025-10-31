@@ -25,7 +25,6 @@ class Label :public InterfaceElement{
 private:
     std::map<char, Character> Characters;
     unsigned int VAO, VBO;
-    unsigned int screenWidth, screenHeight;
     std::string fontPath;
     std::string text;
     float x, y;
@@ -72,7 +71,7 @@ public:
     }
 
     Label(const std::string& fontPath,const std::string& text, float x, float y, float scale, glm::vec3 color)
-        :screenWidth(WIDTH), screenHeight(HEIGHT), text(text), x(x), y(y), scale(scale), fontPath(fontPath)
+        :text(text), x(x), y(y), scale(scale), fontPath(fontPath), VAO(0), VBO(0)
     {
         this->color = glm::vec3((float)(color.x/255.0f), (float)(color.y / 255.0f), (float)(color.z / 255.0f));
         FT_Library ft;
@@ -136,10 +135,36 @@ public:
         glEnable(GL_BLEND);
         glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
-        glm::mat4 projection = glm::ortho(0.0f, static_cast<float>(screenWidth),
-            0.0f, static_cast<float>(screenHeight));
+        glm::mat4 projection = glm::ortho(0.0f, static_cast<float>(WIDTH),
+            0.0f, static_cast<float>(HEIGHT));
         shader->Use();
         glUniformMatrix4fv(glGetUniformLocation(shader->ID, "projection"), 1, GL_FALSE, glm::value_ptr(projection));
     }
+    glm::vec2 getSize() {
+        float width = 0.0f;
+        float maxAbove = 0.0f;
+        float maxBelow = 0.0f;
 
+        for (auto c : this->text) {
+            Character ch = Characters[c];
+            width += (ch.Advance >> 6) * this->scale;
+
+            float above = ch.Bearing.y * this->scale;
+            float below = (ch.Size.y - ch.Bearing.y) * this->scale;
+
+            if (above > maxAbove) maxAbove = above;
+            if (below > maxBelow) maxBelow = below;
+        }
+
+        float height = maxAbove + maxBelow;
+        return glm::vec2(width, height);
+    }
+
+    glm::vec3 getPosition() { return glm::vec3(this->x, this->y, 0.5f); }
+
+    void setPosition(glm::vec3 new_position)
+    {
+        this->x = new_position.x;
+        this->y = new_position.y;
+    }
 };

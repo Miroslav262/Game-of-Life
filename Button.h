@@ -9,5 +9,5 @@ private:
 	Label * label;
 
 public:
-
+	
 };

@@ -26,10 +26,9 @@
 #include FT_FREETYPE_H
 
 
-double xpos, ypos;
-
 void key_callback(GLFWwindow* window, int key, int scancode, int action, int mode);
 void mouse_button_callback(GLFWwindow* window, int button, int action, int mods);
+
 
 int main()
 {
@@ -56,7 +55,7 @@ int main()
     }
 
     glfwSetKeyCallback(window, key_callback);
-    glfwSetMouseButtonCallback(window, mouse_button_callback);
+
 
     int width, height;
     glfwGetFramebufferSize(window, &width, &height);
@@ -67,11 +66,9 @@ int main()
     glGenBuffers(1, &VBO);
 
     shader = new Shader(VERTEX_SHADER, FRAGMENT_SHADER);
-   // Shade::shader("text.vs", "text.fs");
 
-    Table* table = new Table(VAO, VBO, SIZE, glm::vec3(985.0f, 25.0f, 0.2f), glm::vec2(1550.0f, 1550.0f));
-    table->randTable();
-
+    Interface* inter = new Interface();
+    glfwSetMouseButtonCallback(window, mouse_button_callback);
     auto start = std::chrono::steady_clock::now();
 
     while (!glfwWindowShouldClose(window))
@@ -82,12 +79,12 @@ int main()
         glClear(GL_COLOR_BUFFER_BIT);
 
 
-        drawDefaultInterface(VAO, VBO, "a_AlternaSw.TTF", table);
+        inter->drawInterface();
 
         if (std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - start) > std::chrono::milliseconds(DELAY))
         {
             start = std::chrono::steady_clock::now();
-            table->newEpoch();
+            inter->getTable()->newEpoch();
 
         }
        glfwSwapBuffers(window);
@@ -112,8 +109,19 @@ void mouse_button_callback(GLFWwindow* window, int button, int action, int mods)
 {
     if (button == GLFW_MOUSE_BUTTON_LEFT && action == GLFW_PRESS)
     {
-
+        double xpos, ypos;
         glfwGetCursorPos(window, &xpos, &ypos);
-        std::cout << "ЛКМ нажата в: x = " << xpos << ", y = " << ypos << std::endl;
+
+        int width, height;
+        glfwGetWindowSize(window, &width, &height);
+        ypos = height - ypos; // инвертируем Y
+
+        for (Button* btn : buttons) {
+
+            if (btn->isInside(xpos, ypos)) {
+                btn->onClick();
+            }
+        }
     }
 }
+

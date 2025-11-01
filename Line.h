@@ -45,7 +45,7 @@ public:
         float normX = positionPx.x / WIDTH * 2.0f - 1.0f;
         float normY = positionPx.y / HEIGHT* 2.0f - 1.0f;
         this->positionNDC = glm::vec3(normX, normY, positionPx.z);
-        std::cout << this->widthNDC << " " << this->heightNDC << " " << std::endl;
+
     }
     void drawElement() override 
     {

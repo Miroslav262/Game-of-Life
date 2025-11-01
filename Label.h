@@ -39,10 +39,12 @@ public:
         glActiveTexture(GL_TEXTURE0);
         glBindVertexArray(VAO);
 
+        float xPos = x; // локальная копия x
+
         for (auto c : text) {
             Character ch = Characters[c];
 
-            float xpos = x + ch.Bearing.x * scale;
+            float xpos = xPos + ch.Bearing.x * scale;
             float ypos = y + (ch.Bearing.y - ch.Size.y) * scale;
 
             float w = ch.Size.x * scale;
@@ -63,12 +65,13 @@ public:
             glBufferSubData(GL_ARRAY_BUFFER, 0, sizeof(vertices), vertices);
             glDrawArrays(GL_TRIANGLES, 0, 6);
 
-            x += (ch.Advance >> 6) * scale;
+            xPos += (ch.Advance >> 6) * scale; // изменяем локальную переменную
         }
 
         glBindVertexArray(0);
         glBindTexture(GL_TEXTURE_2D, 0);
     }
+
 
     Label(const std::string& fontPath,const std::string& text, float x, float y, float scale, glm::vec3 color)
         :text(text), x(x), y(y), scale(scale), fontPath(fontPath), VAO(0), VBO(0)

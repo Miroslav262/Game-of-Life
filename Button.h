@@ -7,10 +7,15 @@ class Button : public InterfaceElement
 private:
 	Rectangle *rect;
 	Label * label;
-
+	void(*action)();
 public:
-	Button(GLuint VAO, GLuint VBO, glm::vec3 position, glm::vec2 rect_size, glm::vec3 rect_color,std::string fontpath ,std::string text, float scale, glm::vec3 label_color) 
+	Button(glm::vec3 position, glm::vec2 rect_size, glm::vec3 rect_color,std::string fontpath ,std::string text, float scale, glm::vec3 label_color, void(*action)()) 
 	{
+		this->action = action;
+		GLuint VBO, VAO;
+		glGenVertexArrays(1, &VAO);
+		glGenBuffers(1, &VBO);
+
 		rect = new Rectangle(VAO, VBO, shaderByColor(rect_color.x, rect_color.y, rect_color.z), rect_size.x, rect_size.y, position);
 		
 
@@ -22,9 +27,24 @@ public:
 		label = new Label(*tempLabel);
 		delete tempLabel;
 	}
+	bool isInside(float x, float y)
+	{
+		float left = rect->getPosition().x;
+		float right = left + rect->getSize().x;
+		float top = rect->getPosition().y;
+		float floor = top + rect->getSize().y;
+
+		return (x >= left && x <= right &&
+			y >= top && y <= floor);
+	}
+
 	void drawElement() override
 	{
 		rect->drawElement();
 		label->drawElement();
+	}
+	void onClick() 
+	{
+		this->action();
 	}
 };

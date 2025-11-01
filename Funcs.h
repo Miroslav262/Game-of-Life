@@ -3,7 +3,6 @@
 #include <GLFW/glfw3.h>
 #include <iostream>
 #include <string>
-//#include "Table.h"
 #include "Shader.h"
 Shader* shader = nullptr;
 void toNDC(GLFWwindow* window, GLuint &x, GLuint&y) {

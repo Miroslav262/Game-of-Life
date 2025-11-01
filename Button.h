@@ -7,9 +7,9 @@ class Button : public InterfaceElement
 private:
 	Rectangle *rect;
 	Label * label;
-	void(*action)();
+	std::function<void()> action;
 public:
-	Button(glm::vec3 position, glm::vec2 rect_size, glm::vec3 rect_color,std::string fontpath ,std::string text, float scale, glm::vec3 label_color, void(*action)()) 
+	Button(glm::vec3 position, glm::vec2 rect_size, glm::vec3 rect_color,std::string fontpath ,std::string text, float scale, glm::vec3 label_color, std::function<void()> action)
 	{
 		this->action = action;
 		GLuint VBO, VAO;

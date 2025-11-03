@@ -145,6 +145,7 @@
     <ClInclude Include="Line.h" />
     <ClInclude Include="Rectange.h" />
     <ClInclude Include="Shader.h" />
+    <ClInclude Include="ShaderCache.h" />
     <ClInclude Include="Table.h" />
     <ClInclude Include="TableCell.h" />
   </ItemGroup>

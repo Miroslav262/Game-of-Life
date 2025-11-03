@@ -17,6 +17,7 @@
 #include "Funcs.h"
 #include "Interface.h"
 #include "shader.h"
+#include "ShaderCache.h"
 
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
@@ -28,7 +29,7 @@
 
 void key_callback(GLFWwindow* window, int key, int scancode, int action, int mode);
 void mouse_button_callback(GLFWwindow* window, int button, int action, int mods);
-
+ShaderCache* shaderCache = nullptr;
 
 int main()
 {
@@ -67,7 +68,9 @@ int main()
 
     shader = new Shader(VERTEX_SHADER, FRAGMENT_SHADER);
 
-    Interface* inter = new Interface();
+    shaderCache = new ShaderCache{ shaderByColor(255,255,255), shaderByColor(0,0,0), shaderByColor(150,150,150) };
+
+    Interface* inter = new Interface(VAO, VBO);
     glfwSetMouseButtonCallback(window, mouse_button_callback);
     auto start = std::chrono::steady_clock::now();
 
@@ -93,6 +96,8 @@ int main()
 
     glDeleteVertexArrays(1, &VAO);
     glDeleteBuffers(1, &VBO);
+    delete inter;
+    delete shader;
 
     glfwTerminate();
     return 0;
@@ -118,7 +123,7 @@ void mouse_button_callback(GLFWwindow* window, int button, int action, int mods)
 
         for (Button* btn : buttons) {
 
-            if (btn->isInside(xpos, ypos)) {
+            if (btn->isInside((float)xpos, (float)ypos)) {
                 btn->onClick();
             }
         }

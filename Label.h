@@ -34,8 +34,8 @@ private:
 public:
     void drawElement() override
     {
-        shader->Use();
-        glUniform3f(glGetUniformLocation(shader->ID, "textColor"), color.x, color.y, color.z);
+        shader->use();
+        glUniform3f(glGetUniformLocation(shader->getID(), "textColor"), color.x, color.y, color.z);
         glActiveTexture(GL_TEXTURE0);
         glBindVertexArray(VAO);
 
@@ -140,8 +140,8 @@ public:
 
         glm::mat4 projection = glm::ortho(0.0f, static_cast<float>(WIDTH),
             0.0f, static_cast<float>(HEIGHT));
-        shader->Use();
-        glUniformMatrix4fv(glGetUniformLocation(shader->ID, "projection"), 1, GL_FALSE, glm::value_ptr(projection));
+        shader->use();
+        glUniformMatrix4fv(glGetUniformLocation(shader->getID(), "projection"), 1, GL_FALSE, glm::value_ptr(projection));
     }
     glm::vec2 getSize() {
         float width = 0.0f;

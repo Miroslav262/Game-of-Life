@@ -13,6 +13,11 @@
 #define VERTEX_SHADER "text.vs"
 #define FRAGMENT_SHADER "text.fs"
 #define FONTPATH "a_AlternaSw.TTF"
-#define WHITE shaderByColor(255,255,255)
-#define BLACK shaderByColor(0,0,0)
-#define GREY shaderByColor(150,150,150)
+
+#include "ShaderCache.h"
+extern ShaderCache* shaderCache;
+
+#define WHITE shaderCache->getShaders()[0]
+#define BLACK shaderCache->getShaders()[1]
+#define GREY shaderCache->getShaders()[2]
+

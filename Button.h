@@ -17,7 +17,7 @@ public:
 		glGenVertexArrays(1, &VAO);
 		glGenBuffers(1, &VBO);
 
-		rect = new Rectangle(VAO, VBO, shaderByColor(rect_color.x, rect_color.y, rect_color.z), rect_size.x, rect_size.y, position);
+		rect = new Rectangle(VAO, VBO, shaderByColor((int)(rect_color.x), (int)(rect_color.y), (int)(rect_color.z)), rect_size.x, rect_size.y, position);
 		
 
 		Label* tempLabel = new Label(fontpath, text, 0.0f, 0.0f, scale, label_color);

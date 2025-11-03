@@ -38,4 +38,9 @@ public:
 	}
 
 	bool getColor() { return this->color; }
+	void setColor(bool color) 
+	{
+		this->color = color;
+		rect->setColor((color) ? BLACK : WHITE);
+	}
 };

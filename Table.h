@@ -14,6 +14,7 @@
 #include "Interface.h"
 #include "shader.h"
 #include "Line.h"
+#include "TableCell.h"
 
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>

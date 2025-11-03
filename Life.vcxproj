@@ -136,6 +136,7 @@
     <ClInclude Include="Actions.h" />
     <ClInclude Include="Button.h" />
     <ClInclude Include="Circle.h" />
+    <ClInclude Include="Clickable.h" />
     <ClInclude Include="DEFINES.h" />
     <ClInclude Include="Funcs.h" />
     <ClInclude Include="Interface.h" />
@@ -145,6 +146,7 @@
     <ClInclude Include="Rectange.h" />
     <ClInclude Include="Shader.h" />
     <ClInclude Include="Table.h" />
+    <ClInclude Include="TableCell.h" />
   </ItemGroup>
   <ItemGroup>
     <Font Include="a_AlternaSw.TTF" />

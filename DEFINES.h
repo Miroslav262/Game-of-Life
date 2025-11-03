@@ -1,3 +1,4 @@
+
 #pragma once
 #define LINE_WIDTH (3.0f)
 #define LINE_HEIGHT (1550.0f)
@@ -12,3 +13,6 @@
 #define VERTEX_SHADER "text.vs"
 #define FRAGMENT_SHADER "text.fs"
 #define FONTPATH "a_AlternaSw.TTF"
+#define WHITE shaderByColor(255,255,255)
+#define BLACK shaderByColor(0,0,0)
+#define GREY shaderByColor(150,150,150)

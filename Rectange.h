@@ -74,4 +74,5 @@ public:
     }
     glm::vec3 getPosition() { return this->positionPx; }
     glm::vec2 getSize() { return this->size; }
+    void setColor(GLuint shaderProgram) { this->shaderProgram = shaderProgram; }
 };

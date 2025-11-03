@@ -2,7 +2,8 @@
 #include "InterfaceElement.h"
 #include "Rectange.h"
 #include "Label.h"
-class Button : public InterfaceElement 
+#include "Clickable.h"
+class Button : public Clickable
 {
 private:
 	Rectangle *rect;
@@ -27,6 +28,11 @@ public:
 		label = new Label(*tempLabel);
 		delete tempLabel;
 	}
+	~Button() 
+	{
+		delete this->rect;
+		delete this->label;
+	}
 	bool isInside(float x, float y)
 	{
 		float left = rect->getPosition().x;
@@ -43,7 +49,7 @@ public:
 		rect->drawElement();
 		label->drawElement();
 	}
-	void onClick() 
+	void onClick() override
 	{
 		this->action();
 	}

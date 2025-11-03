@@ -20,4 +20,5 @@ extern ShaderCache* shaderCache;
 #define WHITE shaderCache->getShaders()[0]
 #define BLACK shaderCache->getShaders()[1]
 #define GREY shaderCache->getShaders()[2]
+#define GREEN shaderCache->getShaders()[3]
 

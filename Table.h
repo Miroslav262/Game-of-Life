@@ -35,9 +35,11 @@ private:
 		float sizeS;
 		glm::vec3 position;
 		TableCell*** squares;
+		bool isStopted;
 public:
 	Table(GLuint VAO, GLuint VBO, glm::vec3 position, glm::vec2 size)
 	{
+		this->isStopted = true;
 		this->position = position;
 		this->size = size;
 		this->sizeS = (float)(size.x / SIZE);
@@ -115,6 +117,7 @@ public:
 	}
 	void randTable()
 	{
+		this->clearTable();
 
 		for (int i = 0; i < SIZE; i++)
 		{
@@ -129,34 +132,56 @@ public:
 	}
 	void newEpoch()
 	{
-		bool** new_state = new bool* [SIZE];
-		for (int i = 0; i < SIZE; i++)
-			new_state[i] = new bool[SIZE];
+		if (!isStopted)
+		{
+			bool** new_state = new bool* [SIZE];
+			for (int i = 0; i < SIZE; i++)
+				new_state[i] = new bool[SIZE];
 
+			for (int i = 0; i < SIZE; i++)
+			{
+				for (int j = 0; j < SIZE; j++)
+				{
+					int neighbours =
+						(int)squares[(i - 1 + SIZE) % SIZE][j]->getColor() +
+						(int)squares[(i - 1 + SIZE) % SIZE][(j - 1 + SIZE) % SIZE]->getColor() +
+						(int)squares[(i - 1 + SIZE) % SIZE][(j + 1) % SIZE]->getColor() +
+						(int)squares[(i + 1) % SIZE][j]->getColor() +
+						(int)squares[(i + 1) % SIZE][(j - 1 + SIZE) % SIZE]->getColor() +
+						(int)squares[(i + 1) % SIZE][(j + 1) % SIZE]->getColor() +
+						(int)squares[i][(j - 1 + SIZE) % SIZE]->getColor() +
+						(int)squares[i][(j + 1) % SIZE]->getColor();
+
+					new_state[i][j] = (squares[i][j]->getColor() && (neighbours == 2 || neighbours == 3)) ||
+						(!squares[i][j]->getColor() && neighbours == 3);
+				}
+			}
+			for (int i = 0; i < SIZE; i++)
+				for (int j = 0; j < SIZE; j++)
+					squares[i][j]->setColor(new_state[i][j]);
+
+			for (int i = 0; i < SIZE; i++)
+				delete[] new_state[i];
+			delete[] new_state;
+		}
+	}
+
+	void startEpoch() 
+	{
+		this->isStopted = false;
+	}
+
+	void clearTable() 
+	{
+		this->isStopted = true;
 		for (int i = 0; i < SIZE; i++)
 		{
 			for (int j = 0; j < SIZE; j++)
 			{
-				int neighbours =
-					(int)squares[(i - 1 + SIZE) % SIZE][j]->getColor() +
-					(int)squares[(i - 1 + SIZE) % SIZE][(j - 1 + SIZE) % SIZE]->getColor() +
-					(int)squares[(i - 1 + SIZE) % SIZE][(j + 1) % SIZE]->getColor() +
-					(int)squares[(i + 1) % SIZE][j]->getColor() +
-					(int)squares[(i + 1) % SIZE][(j - 1 + SIZE) % SIZE]->getColor() +
-					(int)squares[(i + 1) % SIZE][(j + 1) % SIZE]->getColor() +
-					(int)squares[i][(j - 1 + SIZE) % SIZE]->getColor() +
-					(int)squares[i][(j + 1) % SIZE]->getColor();
-
-				new_state[i][j] = (squares[i][j]->getColor() && (neighbours == 2 || neighbours == 3)) ||
-					(!squares[i][j]->getColor() && neighbours == 3);
+				squares[i][j]->clear();
 			}
 		}
-		for (int i = 0; i < SIZE; i++)
-			for (int j = 0; j < SIZE; j++)
-				squares[i][j]->setColor(new_state[i][j]);
-
-		for (int i = 0; i < SIZE; i++)
-			delete[] new_state[i];
-		delete[] new_state;
 	}
+
+	void setPause() { this->isStopted = true; }
 };

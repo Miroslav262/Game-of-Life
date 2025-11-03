@@ -68,7 +68,12 @@ int main()
 
     shader = new Shader(VERTEX_SHADER, FRAGMENT_SHADER);
 
-    shaderCache = new ShaderCache{ shaderByColor(255,255,255), shaderByColor(0,0,0), shaderByColor(150,150,150) };
+    shaderCache = new ShaderCache{
+        shaderByColor(255,255,255),
+        shaderByColor(0,0,0),
+        shaderByColor(150,150,150),
+        shaderByColor(165,235,86)
+    };
 
     Interface* inter = new Interface(VAO, VBO);
     glfwSetMouseButtonCallback(window, mouse_button_callback);
@@ -119,7 +124,7 @@ void mouse_button_callback(GLFWwindow* window, int button, int action, int mods)
 
         int width, height;
         glfwGetWindowSize(window, &width, &height);
-        ypos = height - ypos; // инвертируем Y
+        ypos = height - ypos;
 
         for (Button* btn : buttons) {
 

@@ -23,7 +23,7 @@ public:
     Interface(GLuint VAO, GLuint VBO)
     {
         table = new Table(VAO, VBO, glm::vec3(985.0f, 25.0f, 0.2f), glm::vec2(1550.0f, 1550.0f));
-        float xPos = 200, yPos = 325, xSize = 600, ySize = 150, dY = 50, fontSize = 1.5f;
+        float xPos = 200, yPos = 325, xSize = 700, ySize = 150, dY = 50, fontSize = 1.5f;
         elements = {
                 new Rectangle(VAO, VBO, shaderByColor(112, 168,134), 2560.0f, 1600.0f, glm::vec3(0.0f, 0.0f, 0.0f)),
                 new Rectangle(VAO, VBO, shaderByColor(255, 255, 255), 1550.0f, 1550.0f, glm::vec3(985.0f, 25.0f , 0.1f)),

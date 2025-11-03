@@ -71,6 +71,7 @@
   </ItemGroup>
   <ItemGroup>
     <Font Include="a_AlternaSw.TTF" />
+    <Font Include="Comic Sans MS.ttf" />
   </ItemGroup>
   <ItemGroup>
     <None Include="text.fs" />

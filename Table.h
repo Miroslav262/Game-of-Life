@@ -99,6 +99,9 @@ public:
 		delete[] this->linesX;
 		delete[] this->linesY;
 	}
+
+	TableCell* getTableCell(int i, int j) { return this->squares[i][j]; }
+
 	void drawElement() override 
 	{
 		for (int i = 0; i <= SIZE; i++) {

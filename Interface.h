@@ -34,17 +34,18 @@ public:
                 new Button(glm::vec3(xPos, yPos + (dY + ySize) * 4, 0.5f), glm::vec2(xSize, ySize), GREEN, FONTPATH, "Start", fontSize, [this]() { table->startEpoch(); })
                     };
 
-        for (float i =yPos; i<yPos+(ySize+dY)*5; i+= (ySize + dY))
-        {
-            
-        }
-        
-
         for (InterfaceElement* el: elements)
-            if (Button* derivedPtr = dynamic_cast<Button*>(el))
+            if (Clickable* derivedPtr = dynamic_cast<Clickable*>(el))
             {
                 buttons.push_back(derivedPtr);
             }
+        for (int i = 0; i<SIZE; i++) 
+        {
+            for (int j = 0; j<SIZE; j++) 
+            {
+                buttons.push_back((Clickable*)table->getTableCell(i,j));
+            }
+        }
 
     }
 

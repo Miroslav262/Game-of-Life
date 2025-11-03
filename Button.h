@@ -33,7 +33,7 @@ public:
 		delete this->rect;
 		delete this->label;
 	}
-	bool isInside(float x, float y)
+	bool isInside(float x, float y) override
 	{
 		float left = rect->getPosition().x;
 		float right = left + rect->getSize().x;

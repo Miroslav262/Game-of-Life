@@ -18,6 +18,8 @@
 #include "Interface.h"
 #include "shader.h"
 #include "ShaderCache.h"
+#include "Clickable.h"
+#include "Actions.h"
 
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
@@ -26,9 +28,6 @@
 #include <ft2build.h>
 #include FT_FREETYPE_H
 
-
-void key_callback(GLFWwindow* window, int key, int scancode, int action, int mode);
-void mouse_button_callback(GLFWwindow* window, int button, int action, int mods);
 ShaderCache* shaderCache = nullptr;
 
 int main()
@@ -107,31 +106,3 @@ int main()
     glfwTerminate();
     return 0;
 }
-
-
-void key_callback(GLFWwindow* window, int key, int scancode, int action, int mode)
-{
-    if (key == GLFW_KEY_ESCAPE && action == GLFW_PRESS)
-        glfwSetWindowShouldClose(window, GL_TRUE);
-}
-
-void mouse_button_callback(GLFWwindow* window, int button, int action, int mods)
-{
-    if (button == GLFW_MOUSE_BUTTON_LEFT && action == GLFW_PRESS)
-    {
-        double xpos, ypos;
-        glfwGetCursorPos(window, &xpos, &ypos);
-
-        int width, height;
-        glfwGetWindowSize(window, &width, &height);
-        ypos = height - ypos;
-
-        for (Button* btn : buttons) {
-
-            if (btn->isInside((float)xpos, (float)ypos)) {
-                btn->onClick();
-            }
-        }
-    }
-}
-

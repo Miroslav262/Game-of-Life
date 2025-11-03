@@ -20,6 +20,17 @@ public:
 		delete this->rect;
 	}
 
+	bool isInside(float x, float y) override
+	{
+		float left = rect->getPosition().x;
+		float right = left + rect->getSize().x;
+		float top = rect->getPosition().y;
+		float floor = top + rect->getSize().y;
+
+		return (x >= left && x <= right &&
+			y >= top && y <= floor);
+	}
+
 	void drawElement() override
 	{
 		rect->drawElement();
@@ -43,4 +54,5 @@ public:
 		this->color = color;
 		rect->setColor((color) ? BLACK : WHITE);
 	}
+
 };

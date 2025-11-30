@@ -39,7 +39,7 @@ public:
         glActiveTexture(GL_TEXTURE0);
         glBindVertexArray(VAO);
 
-        float xPos = x; // локальная копия x
+        float xPos = x;
 
         for (auto c : text) {
             Character ch = Characters[c];
@@ -65,7 +65,7 @@ public:
             glBufferSubData(GL_ARRAY_BUFFER, 0, sizeof(vertices), vertices);
             glDrawArrays(GL_TRIANGLES, 0, 6);
 
-            xPos += (ch.Advance >> 6) * scale; // изменяем локальную переменную
+            xPos += (ch.Advance >> 6) * scale;
         }
 
         glBindVertexArray(0);
@@ -79,23 +79,22 @@ public:
         this->color = glm::vec3((float)(color.x/255.0f), (float)(color.y / 255.0f), (float)(color.z / 255.0f));
         FT_Library ft;
         if (FT_Init_FreeType(&ft)) {
-            std::cerr << "ERROR::FREETYPE: Could not init FreeType Library\n";
-            return;
+            std::cerr << "Не инициализирована FreeType";
         }
 
         FT_Face face;
         if (FT_New_Face(ft, fontPath.c_str(), 0, &face)) {
-            std::cerr << "ERROR::FREETYPE: Failed to load font\n";
+            std::cerr << "Ошибка загрузки шрифта\n";
             FT_Done_FreeType(ft);
             return;
         }
 
-        FT_Set_Pixel_Sizes(face, 0, 48);
+        FT_Set_Pixel_Sizes(face, 0, FONTSIZE);
         glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
 
         for (unsigned char c = 0; c < 128; c++) {
             if (FT_Load_Char(face, c, FT_LOAD_RENDER)) {
-                std::cerr << "ERROR::FREETYPE: Failed to load Glyph " << c << "\n";
+                std::cerr << "Ошибка загрузки глифов" << c << "\n";
                 continue;
             }
 
@@ -107,12 +106,12 @@ public:
                 face->glyph->bitmap.width, face->glyph->bitmap.rows,
                 0, GL_RED, GL_UNSIGNED_BYTE, face->glyph->bitmap.buffer
             );
-
+            
             glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
             glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
             glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
             glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-
+            
             Character character = {
                 texture,
                 glm::ivec2(face->glyph->bitmap.width, face->glyph->bitmap.rows),

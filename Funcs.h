@@ -53,7 +53,7 @@ static GLuint shaderByColor(int r, int g, int b)
     if (!success)
     {
         glGetShaderInfoLog(vertexShader, 512, NULL, infoLog);
-        std::cout << "ERROR::SHADER::VERTEX::COMPILATION_FAILED\n" << infoLog << std::endl;
+        std::cout << "Ошибка компиляции вершинного шейдера\n" << infoLog << std::endl;
     }
 
     GLuint fragmentShader = glCreateShader(GL_FRAGMENT_SHADER);
@@ -64,7 +64,7 @@ static GLuint shaderByColor(int r, int g, int b)
     if (!success)
     {
         glGetShaderInfoLog(fragmentShader, 512, NULL, infoLog);
-        std::cout << "ERROR::SHADER::FRAGMENT::COMPILATION_FAILED\n" << infoLog << std::endl;
+        std::cout << "Ошибка компиляции фрагментного шейдера\n" << infoLog << std::endl;
     }
 
     GLuint shaderProgram = glCreateProgram();
@@ -75,7 +75,7 @@ static GLuint shaderByColor(int r, int g, int b)
     glGetProgramiv(shaderProgram, GL_LINK_STATUS, &success);
     if (!success) {
         glGetProgramInfoLog(shaderProgram, 512, NULL, infoLog);
-        std::cout << "ERROR::SHADER::PROGRAM::LINKING_FAILED\n" << infoLog << std::endl;
+        std::cout << "Ошибка линковки\n" << infoLog << std::endl;
     }
 
     glDeleteShader(vertexShader);

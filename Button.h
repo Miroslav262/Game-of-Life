@@ -10,7 +10,7 @@ private:
 	Label * label;
 	std::function<void()> action;
 public:
-	Button(glm::vec3 position, glm::vec2 rect_size, GLuint rect_shader ,std::string fontpath ,std::string text, float scale, std::function<void()> action)
+	Button(glm::vec3 position, glm::vec2 rect_size, GLuint rect_shader, std::string fontpath, std::string text, float scale, std::function<void()> action)
 	{
 		this->action = action;
 		GLuint VBO, VAO;

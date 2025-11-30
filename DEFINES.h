@@ -8,13 +8,13 @@
 #define INORM (1600.0f/2560.0f)
 #define SIZE 45
 #define ADD 0.01f
-#define CRITCAL (0.1f)
+#define CRITCAL (0.5f)
 #define DELAY 250
 #define VERTEX_SHADER "text.vs"
 #define FRAGMENT_SHADER "text.fs"
 //#define FONTPATH "a_AlternaSw.TTF"
 #define FONTPATH "Comic Sans MS.ttf"
-
+#define FONTSIZE 48
 #include "ShaderCache.h"
 extern ShaderCache* shaderCache;
 

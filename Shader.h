@@ -38,7 +38,7 @@ public:
         }
         catch (const std::exception& e)
         {
-            std::cout << "ERROR::SHADER::FILE_NOT_SUCCESFULLY_READ\n" << e.what() << std::endl;
+            std::cout << "Ошибка загрузки шейдера\n" << e.what() << std::endl;
             return;
         }
 
@@ -54,7 +54,7 @@ public:
         glGetShaderiv(vertex, GL_COMPILE_STATUS, &success);
         if (!success) {
             glGetShaderInfoLog(vertex, 512, nullptr, infoLog);
-            std::cout << "ERROR::SHADER::VERTEX::COMPILATION_FAILED\n" << infoLog << std::endl;
+            std::cout << "Ошибка компиляции текстурного шейдера\n" << infoLog << std::endl;
         }
 
         GLuint fragment = glCreateShader(GL_FRAGMENT_SHADER);
@@ -64,7 +64,7 @@ public:
         glGetShaderiv(fragment, GL_COMPILE_STATUS, &success);
         if (!success) {
             glGetShaderInfoLog(fragment, 512, nullptr, infoLog);
-            std::cout << "ERROR::SHADER::FRAGMENT::COMPILATION_FAILED\n" << infoLog << std::endl;
+            std::cout << "Ошибка компиляции вершинного шейдера\n" << infoLog << std::endl;
         }
 
         this->ID = glCreateProgram();
@@ -75,7 +75,7 @@ public:
         glGetProgramiv(ID, GL_LINK_STATUS, &success);
         if (!success) {
             glGetProgramInfoLog(ID, 512, nullptr, infoLog);
-            std::cout << "ERROR::SHADER::PROGRAM::LINKING_FAILED\n" << infoLog << std::endl;
+            std::cout << "Ошибка линковки шейдерной программы\n" << infoLog << std::endl;
         }
 
         glDeleteShader(vertex);

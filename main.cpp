@@ -1,7 +1,5 @@
 
 #include <glad/glad.h>
-
-
 #include <GLFW/glfw3.h>
 
 #include <iostream>
@@ -45,17 +43,16 @@ int main()
     const GLuint width_scr = mode->width, height_scr = mode->height;
     const float norm = (const float)(width_scr / height_scr);
 
-    GLFWwindow* window = glfwCreateWindow(mode->width, mode->height, "Полноэкранное окно", monitor, nullptr);
+    GLFWwindow* window = glfwCreateWindow(mode->width, mode->height, "Life", monitor, nullptr);
 
     glfwMakeContextCurrent(window);
 
     if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
-        std::cout << "Failed to initialize GLAD" << std::endl;
+        std::cout << "Ошибка инициализации GLAD" << std::endl;
         return -1;
     }
 
     glfwSetKeyCallback(window, key_callback);
-
 
     int width, height;
     glfwGetFramebufferSize(window, &width, &height);

@@ -29,8 +29,8 @@ class Table : public InterfaceElement
 private:
 		GLuint VAO, VBO;
 		glm::vec2 **nodes;
-		Line** linesX;// горизонтальные
-		Line** linesY;//вертикальные
+		Line** linesX;
+		Line** linesY;
 		glm::vec2 size;
 		float sizeS;
 		glm::vec3 position;

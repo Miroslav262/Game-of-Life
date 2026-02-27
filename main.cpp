@@ -99,5 +99,6 @@ int main()
     delete shader;
 
     glfwTerminate();
+
     return 0;
 }

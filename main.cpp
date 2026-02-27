@@ -9,8 +9,6 @@
 #include <chrono>
 #include <thread>
 
-//#include <windows.h>
-
 #include "Circle.h"
 #include "Funcs.h"
 #include "Interface.h"
